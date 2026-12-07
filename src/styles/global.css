@@ -78,6 +78,8 @@ body {
 	line-height: 1.6;
 	background-color: var(--color-bg);
 	color: var(--color-text-main);
+	/* full-bleed sections use 100vw, which includes the scrollbar */
+	overflow-x: clip;
 }
 
 main {

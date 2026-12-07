@@ -1,150 +1,88 @@
 ---
 import { Image } from 'astro:assets';
 import vollumLogo from '../assets/images/brand/vollum-logo-color.png';
-import { NAV, OHSU_URL, VOLLUM_URL, site } from '../lib/site';
+import { OHSU_URL, VOLLUM_URL, site } from '../lib/site';
 import Icon from './Icon.astro';
 
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-	<div class="footer-grid">
-		<div class="footer-brand">
-			<p class="footer-title">{site.fullName}</p>
-			<p class="muted">{site.description}</p>
-			<a href={VOLLUM_URL} class="vollum" aria-label="Vollum Institute at OHSU">
-				<Image src={vollumLogo} alt="OHSU Vollum Institute" width={220} />
-			</a>
-		</div>
-
-		<div>
-			<p class="footer-heading">Explore</p>
-			<ul>
-				{NAV.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-			</ul>
-		</div>
-
-		<div>
-			<p class="footer-heading">Contact</p>
-			<address>
-				{site.address.map((line) => <span>{line}</span>)}
-			</address>
-			<p><a href={`mailto:${site.email}`}>{site.email}</a></p>
-			<div class="footer-icons">
-				{site.links.map((link) => (
+	<div class="footer-row">
+		<a href={VOLLUM_URL} class="vollum" aria-label="Vollum Institute at OHSU">
+			<Image src={vollumLogo} alt="OHSU Vollum Institute" width={300} />
+		</a>
+		<address>
+			<span>{site.address.join(', ')}</span>
+			<a href={`mailto:${site.email}`}>{site.email}</a>
+		</address>
+		<div class="icons">
+			{
+				site.links.map((link) => (
 					<a href={link.url} aria-label={link.label} title={link.label}>
-						<Icon name={link.icon} size={22} />
+						<Icon name={link.icon} size={20} />
 					</a>
-				))}
-			</div>
+				))
+			}
 		</div>
 	</div>
-
-	<div class="footer-bottom">
-		<span>&copy; {year} {site.fullName}</span>
-		<span>
-			<a href={VOLLUM_URL}>Vollum Institute</a> &middot; <a href={OHSU_URL}>Oregon Health &amp; Science University</a>
-		</span>
-	</div>
+	<p class="copyright">
+		&copy; {year} {site.fullName} · <a href={OHSU_URL}>Oregon Health &amp; Science University</a>
+	</p>
 </footer>
 
 <style>
 	.site-footer {
 		background: var(--color-bg-offset);
 		border-top: 3px solid var(--color-gold);
-		padding: 3rem 1rem 1.5rem;
-		font-size: 0.95rem;
+		padding: 1.5rem 1rem 1rem;
+		font-size: 0.88rem;
+		color: var(--color-text-muted);
 	}
-	.footer-grid {
-		display: grid;
-		grid-template-columns: 2fr 1fr 1.3fr;
-		gap: 2.5rem;
+	.footer-row {
+		display: flex;
+		align-items: center;
+		gap: 1.5rem 2rem;
+		flex-wrap: wrap;
 		max-width: var(--max-width);
 		margin: 0 auto;
 	}
-	.footer-title {
-		font-family: var(--font-serif);
-		font-size: 1.35rem;
-		font-weight: 700;
-		margin-bottom: 0.5rem;
-	}
-	.footer-brand .muted {
-		max-width: 26rem;
-	}
 	.vollum {
-		display: inline-block;
+		flex-shrink: 0;
 		background: var(--color-logo-tile);
-		border-radius: var(--radius);
-		padding: 0.6rem 0.9rem;
+		border-radius: 6px;
+		padding: 0.35rem 0.6rem;
 	}
 	.vollum img {
 		display: block;
-		width: 180px;
+		width: 130px;
 		height: auto;
 	}
-	.footer-heading {
-		font-size: 0.8rem;
-		font-weight: 700;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: var(--color-text-muted);
-		margin-bottom: 0.75rem;
-	}
-	ul {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-	}
-	li {
-		margin-bottom: 0.4rem;
-	}
-	ul a {
-		color: var(--color-text-main);
-	}
 	address {
+		flex: 1;
 		display: flex;
 		flex-direction: column;
 		font-style: normal;
-		color: var(--color-text-muted);
-		margin-bottom: 0.75rem;
+		line-height: 1.5;
 	}
-	.footer-icons {
+	.icons {
 		display: flex;
-		gap: 0.75rem;
+		gap: 0.9rem;
 	}
-	.footer-icons a {
+	.icons a {
 		color: var(--color-text-muted);
 	}
-	.footer-icons a:hover {
+	.icons a:hover {
 		color: var(--color-accent);
 	}
-	.footer-bottom {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		gap: 0.5rem;
+	.copyright {
 		max-width: var(--max-width);
-		margin: 2.5rem auto 0;
-		padding-top: 1.25rem;
+		margin: 1rem auto 0;
+		padding-top: 0.75rem;
 		border-top: 1px solid var(--color-border);
-		font-size: 0.85rem;
+		font-size: 0.8rem;
+	}
+	.copyright a {
 		color: var(--color-text-muted);
-	}
-	.footer-bottom a {
-		color: var(--color-text-muted);
-	}
-
-	@media (max-width: 800px) {
-		.footer-grid {
-			grid-template-columns: 1fr 1fr;
-		}
-		.footer-brand {
-			grid-column: 1 / -1;
-		}
-	}
-	@media (max-width: 480px) {
-		.footer-grid {
-			grid-template-columns: 1fr;
-		}
 	}
 </style>
