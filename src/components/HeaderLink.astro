@@ -5,7 +5,7 @@ type Props = HTMLAttributes<'a'> & { href: string };
 
 const { href, class: className, ...props } = Astro.props;
 
-// Active when the current path is the link's section (e.g. /news/some-post → News)
+// Active when the current path is the link's section (e.g. /team/#open-positions → Team)
 const section = (path: string) => path.split('/').filter(Boolean)[0] ?? '';
 const isActive = section(Astro.url.pathname) === section(href);
 ---

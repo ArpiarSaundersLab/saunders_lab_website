@@ -88,23 +88,7 @@ const publications = defineCollection({
 			/** bioRxiv / medRxiv link. If this is the only link, the paper is shown as a preprint. */
 			preprint: text(),
 			code: text(),
-			/** Show on the home page. */
-			featured: z.boolean().default(false),
 			image: optionalImage(image),
-		}),
-});
-
-const news = defineCollection({
-	loader: glob({ base: './src/content/news', pattern: '*.md' }),
-	schema: ({ image }) =>
-		z.object({
-			title: z.string(),
-			date: z.coerce.date(),
-			summary: z.string(),
-			image: optionalImage(image),
-			imageAlt: text(),
-			/** Optional external link (paper, press release, etc.). */
-			link: text(),
 		}),
 });
 
@@ -204,4 +188,4 @@ const contact = defineCollection({
 	}),
 });
 
-export const collections = { people, publications, news, resources, home, research, team, support, contact };
+export const collections = { people, publications, resources, home, research, team, support, contact };

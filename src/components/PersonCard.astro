@@ -16,7 +16,7 @@ const { Content } = await render(person);
 
 const links = [
 	email && { icon: 'email', label: 'Email', href: `mailto:${email}` },
-	website && { icon: 'website', label: 'Website', href: website },
+	website && { icon: 'website', label: website.includes('ohsu.edu') ? 'OHSU profile' : 'Website', href: website },
 	scholar && { icon: 'scholar', label: 'Google Scholar', href: scholar },
 	orcid && { icon: 'orcid', label: 'ORCID', href: orcid },
 	github && { icon: 'github', label: 'GitHub', href: github },

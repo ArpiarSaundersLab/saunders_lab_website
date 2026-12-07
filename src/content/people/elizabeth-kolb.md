@@ -1,7 +1,7 @@
 ---
 name: Elizabeth Kolb
 role: Research Staff
-education: B.A. Mathematics, Lewis & Clark College
+education: B.A. Lewis & Clark College
 photo: ../../assets/images/people/elizabeth-kolb.jpg
 alumni: false
 order: 30

@@ -18,7 +18,7 @@ const { Content } = await render(contact);
 
 	<div class="contact">
 		<div>
-			<div class="prose"><Content /></div>
+			{contact.body?.trim() && <div class="prose"><Content /></div>}
 
 			<dl>
 				<div>
@@ -45,7 +45,6 @@ const { Content } = await render(contact);
 
 		<figure>
 			<Image src={tram} alt="The Portland Aerial Tram above the city, with Mt. Hood in the distance." width={720} />
-			<figcaption>The Portland Aerial Tram connects OHSU's Marquam Hill campus with the South Waterfront.</figcaption>
 		</figure>
 	</div>
 </Layout>
@@ -60,7 +59,7 @@ const { Content } = await render(contact);
 	dl {
 		display: grid;
 		gap: 1.25rem;
-		margin: 1.5rem 0 0;
+		margin: 0;
 	}
 	dt {
 		display: flex;

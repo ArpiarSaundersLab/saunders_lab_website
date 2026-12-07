@@ -19,10 +19,9 @@ Saving creates a commit on `main`. Netlify rebuilds the site automatically and t
 
 | Task | Where | Notes |
 | --- | --- | --- |
-| Add a publication | **Publications → Add entry** | Paste the DOI without `https://doi.org/`. Authors as `Pavan K, Saunders A`. Lab members are bolded automatically. Tick *Feature on home page* to show it on the front page. |
+| Add a publication | **Publications → Add entry** | Paste the DOI without `https://doi.org/`. Authors as `Pavan K, Saunders A`. Lab members are bolded automatically. The four most recent papers appear on the home page. |
 | Add a lab member | **People → Add entry** | Upload a headshot (square-ish, ≥ 600 px) into the `people` folder. Write the bio in the *Bio* field. |
 | Someone leaves the lab | **People → (person)** | Tick **Alumni**, fill in *Years in lab* and *Current position*. Don't delete them. |
-| Post news | **News → Add entry** | Title, date, one-sentence summary, optional image. |
 | Update open positions | **Page: Team / Open positions** | |
 | Change research text or figures | **Page: Research** | Motivating questions also appear as cards on the home page. |
 | Add or remove a funder | **Page: Support** | Upload logos into the `funders` folder. |
@@ -58,14 +57,13 @@ src/
   content/
     people/                 One Markdown file per person (bio in the body)
     publications/           One file per paper
-    news/                   One file per news post
     resources/              Data portals, software, reagents
     pages/                  Editable text for home, research, team, support, contact
   data/site.json            Site-wide settings (name, contact, footer links)
   lib/                      Data helpers (site settings, sorting, author highlighting)
   assets/images/            All images (optimised by Astro at build time)
   components/  layouts/  pages/  styles/
-public/                     Files served as-is (favicon, fonts, CV PDF)
+public/                     Files served as-is (favicon, fonts)
 ```
 
 ### Adding a field

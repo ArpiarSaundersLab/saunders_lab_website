@@ -1,6 +1,5 @@
 ---
 title: Support
-intro: Our research is made possible by the generous support of the following organizations.
 current:
   - name: Simons Foundation Autism Research Initiative (SFARI)
     url: https://www.sfari.org/

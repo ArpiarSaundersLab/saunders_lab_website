@@ -7,5 +7,4 @@ citation: "5(1):vbaf105"
 doi: 10.1093/bioadv/vbaf105
 pubmed: "40417654"
 preprint: https://www.biorxiv.org/content/10.1101/2024.11.02.621676v2
-featured: true
 ---

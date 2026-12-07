@@ -49,12 +49,12 @@ content:
   # ---------------------------------------------------------- Publications
   - name: publications
     label: Publications
-    description: One entry per paper. Lab members' names are bolded automatically.
+    description: One entry per paper. Lab members' names are bolded automatically. The four most recent appear on the home page.
     type: collection
     path: src/content/publications
     filename: "{fields.year}-{fields.title}.md"
     view:
-      fields: [title, journal, year, featured]
+      fields: [title, journal, year]
       primary: title
       sort: [year, title]
       default:
@@ -71,31 +71,8 @@ content:
       - { name: pubmed, label: PubMed ID, type: string, description: 'The number only, e.g. "36384944"' }
       - { name: preprint, label: Preprint URL, type: string, description: bioRxiv / medRxiv link }
       - { name: code, label: Code URL, type: string }
-      - { name: featured, label: Feature on home page, type: boolean, default: false }
       - { name: image, label: Image, type: image, description: Optional }
       - { name: body, label: Notes, type: rich-text, description: Optional; not currently displayed. }
-
-  # ------------------------------------------------------------------ News
-  - name: news
-    label: News
-    type: collection
-    path: src/content/news
-    filename: "{year}-{month}-{day}-{primary}.md"
-    view:
-      fields: [title, date]
-      primary: title
-      sort: [date, title]
-      default:
-        sort: date
-        order: desc
-    fields:
-      - { name: title, label: Title, type: string, required: true }
-      - { name: date, label: Date, type: date, required: true }
-      - { name: summary, label: Summary, type: text, required: true, description: One or two sentences shown in news listings. }
-      - { name: image, label: Image, type: image }
-      - { name: imageAlt, label: Image description, type: string, description: Describe the image for screen readers. }
-      - { name: link, label: External link, type: string, description: 'Optional, e.g. the paper or press release.' }
-      - { name: body, label: Post, type: rich-text }
 
   # ------------------------------------------------------------- Resources
   - name: resources

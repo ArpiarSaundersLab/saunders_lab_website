@@ -6,5 +6,4 @@ year: 2015
 citation: "521:85–89"
 doi: 10.1038/nature14179
 pubmed: "25739505"
-featured: false
 ---

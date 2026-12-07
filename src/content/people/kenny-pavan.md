@@ -1,7 +1,6 @@
 ---
 name: Kenny Pavan
 role: Graduate Student
-title: PhD Student, Biomedical Engineering
 education: B.S. Computer Science, Molecular Biology & Communications
 photo: ../../assets/images/people/kenny-pavan.jpg
 alumni: false

@@ -56,7 +56,7 @@ const { Content } = await render(research);
 					</div>
 					{s.text && <p>{s.text}</p>}
 					{s.points.length > 0 && (
-						<ul>
+						<ul class:list={{ numbered: s.points.every((p) => /^\d+\)/.test(p)) }}>
 							{s.points.map((p) => (
 								<li>{p}</li>
 							))}
@@ -143,6 +143,10 @@ const { Content } = await render(research);
 	}
 	.feature li {
 		margin-bottom: 0.6rem;
+	}
+	.feature ul.numbered {
+		list-style: none;
+		padding-left: 0;
 	}
 	.feature p,
 	.feature li {

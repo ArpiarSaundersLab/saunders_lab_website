@@ -7,5 +7,4 @@ citation: "11(38):eadw1029"
 doi: 10.1126/sciadv.adw1029
 pubmed: "40961182"
 preprint: https://www.biorxiv.org/content/10.1101/2024.10.18.618721v1
-featured: false
 ---

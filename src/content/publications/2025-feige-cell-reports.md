@@ -7,5 +7,4 @@ citation: "44(9):116159"
 doi: 10.1016/j.celrep.2025.116159
 pubmed: "40864551"
 preprint: https://www.biorxiv.org/content/10.1101/2024.12.18.629263v1
-featured: true
 ---

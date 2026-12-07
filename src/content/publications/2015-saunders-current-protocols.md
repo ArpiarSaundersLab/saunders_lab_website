@@ -6,5 +6,4 @@ year: 2015
 citation: "72:1.24.1–1.24.15"
 doi: 10.1002/0471142301.ns0124s72
 pubmed: "26131660"
-featured: false
 ---
