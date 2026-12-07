@@ -1,0 +1,35 @@
+---
+import { highlightAuthors, isPreprintOnly, type Person, type Publication, publicationLinks } from '../lib/content';
+import Icon from './Icon.astro';
+
+interface Props {
+	pub: Publication;
+	people: Person[];
+	compact?: boolean;
+}
+
+const { pub, people, compact = false } = Astro.props;
+const { title, authors, journal, year, citation } = pub.data;
+const links = publicationLinks(pub);
+const primary = links[0]?.href;
+---
+
+<article class="pub">
+	{primary ? <a class="pub-title" href={primary}>{title}</a> : <span class="pub-title">{title}</span>}
+	<p class="pub-authors" set:html={highlightAuthors(authors, people)} />
+	<p class="pub-venue">
+		<em>{journal}</em>{!compact && citation && <span class="muted"> {citation}</span>}<span class="muted">, {year}</span>
+		{isPreprintOnly(pub) && <span class="chip">Preprint</span>}
+	</p>
+	{
+		!compact && links.length > 0 && (
+			<div class="pub-links">
+				{links.map((l) => (
+					<a class="chip" href={l.href}>
+						{l.label} <Icon name="external" size={12} />
+					</a>
+				))}
+			</div>
+		)
+	}
+</article>

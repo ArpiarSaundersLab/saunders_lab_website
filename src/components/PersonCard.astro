@@ -1,0 +1,151 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import type { Person } from '../lib/content';
+import { generateFallbackAvatar } from '../utils/avatar';
+import Icon from './Icon.astro';
+
+interface Props {
+	person: Person;
+	featured?: boolean;
+}
+
+const { person, featured = false } = Astro.props;
+const { name, role, title, education, pronouns, photo, email, website, scholar, orcid, github, cv } = person.data;
+const { Content } = await render(person);
+
+const links = [
+	email && { icon: 'email', label: 'Email', href: `mailto:${email}` },
+	website && { icon: 'website', label: 'Website', href: website },
+	scholar && { icon: 'scholar', label: 'Google Scholar', href: scholar },
+	orcid && { icon: 'orcid', label: 'ORCID', href: orcid },
+	github && { icon: 'github', label: 'GitHub', href: github },
+	cv && { icon: 'cv', label: 'CV', href: cv },
+].filter(Boolean) as { icon: string; label: string; href: string }[];
+---
+
+<article class:list={['person', { featured }]} id={person.id}>
+	<div class="photo">
+		{
+			photo ? (
+				<Image src={photo} alt={name} width={featured ? 480 : 360} height={featured ? 480 : 360} fit="cover" />
+			) : (
+				<img src={generateFallbackAvatar(name)} alt="" width="360" height="360" />
+			)
+		}
+	</div>
+	<div class="info">
+		<h3>{name}{pronouns && <span class="pronouns"> ({pronouns})</span>}</h3>
+		<p class="role">{title ?? role}</p>
+		{education && <p class="education">{education}</p>}
+		<div class="bio prose"><Content /></div>
+		{
+			links.length > 0 && (
+				<div class="links">
+					{links.map((l) => (
+						<a href={l.href} aria-label={l.label} title={l.label}>
+							<Icon name={l.icon} size={20} />
+							{featured && <span>{l.label}</span>}
+						</a>
+					))}
+				</div>
+			)
+		}
+	</div>
+</article>
+
+<style>
+	.person {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+		background: var(--color-bg);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		overflow: hidden;
+		box-shadow: var(--shadow-sm);
+	}
+	.photo img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 1;
+		object-fit: cover;
+		object-position: center 25%;
+	}
+	.info {
+		padding: 0 1.25rem 1.25rem;
+	}
+	h3 {
+		margin: 0 0 0.15rem;
+		font-size: 1.2rem;
+	}
+	.pronouns {
+		font-family: var(--font-sans);
+		font-size: 0.85rem;
+		font-weight: 400;
+		color: var(--color-text-muted);
+	}
+	.role {
+		margin: 0 0 0.25rem;
+		font-weight: 700;
+		font-size: 0.9rem;
+		color: var(--color-gold);
+	}
+	.education {
+		margin: 0 0 0.75rem;
+		font-size: 0.88rem;
+		color: var(--color-text-muted);
+	}
+	.bio {
+		font-size: 0.92rem;
+		color: var(--color-text-muted);
+	}
+	.bio :global(p) {
+		margin-bottom: 0.75rem;
+	}
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin-top: 0.5rem;
+	}
+	.links a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		font-size: 0.9rem;
+		font-weight: 700;
+	}
+
+	/* PI layout: photo beside text */
+	.person.featured {
+		flex-direction: row;
+		align-items: flex-start;
+		gap: 2rem;
+		padding: 1.5rem;
+	}
+	.featured .photo {
+		flex: 0 0 260px;
+	}
+	.featured .photo img {
+		border-radius: var(--radius);
+	}
+	.featured .info {
+		padding: 0;
+	}
+	.featured h3 {
+		font-size: 1.6rem;
+	}
+	.featured .bio {
+		font-size: 1rem;
+	}
+	@media (max-width: 720px) {
+		.person.featured {
+			flex-direction: column;
+		}
+		.featured .photo {
+			flex-basis: auto;
+			max-width: 260px;
+		}
+	}
+</style>
