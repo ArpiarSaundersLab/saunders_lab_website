@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import { getPage } from '../lib/content';
+
+const support = await getPage('support');
+const { title, intro, current, prior } = support.data;
+const groups = [
+	{ heading: 'Current support', funders: current },
+	{ heading: 'Prior support', funders: prior },
+].filter((g) => g.funders.length > 0);
+---
+
+<Layout title={title} description="Organizations supporting research in the Saunders Lab.">
+	<header class="page-header">
+		<h1>{title}</h1>
+		{intro && <p>{intro}</p>}
+	</header>
+
+	{
+		groups.map((g) => (
+			<section>
+				<div class="section-heading">
+					<h2>{g.heading}</h2>
+				</div>
+				<ul class="funders">
+					{g.funders.map((f) => {
+						const inner = (
+							<>
+								<span class="logo-tile">
+									{f.logo ? <Image src={f.logo} alt="" height={72} /> : <span class="no-logo">{f.name}</span>}
+								</span>
+								<span class="name">{f.name}</span>
+							</>
+						);
+						return <li>{f.url ? <a href={f.url}>{inner}</a> : <div>{inner}</div>}</li>;
+					})}
+				</ul>
+			</section>
+		))
+	}
+</Layout>
+
+<style>
+	.funders {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+		gap: 1.25rem;
+	}
+	.funders a,
+	.funders div {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		color: var(--color-text-main);
+		text-decoration: none;
+	}
+	.funders a:hover .logo-tile {
+		border-color: var(--color-accent);
+	}
+	.logo-tile {
+		height: 130px;
+	}
+	.name {
+		font-size: 0.9rem;
+		font-weight: 700;
+		text-align: center;
+	}
+	.no-logo {
+		color: #333;
+		font-weight: 700;
+		text-align: center;
+	}
+</style>

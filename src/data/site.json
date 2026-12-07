@@ -1,0 +1,19 @@
+{
+	"name": "Saunders Lab",
+	"fullName": "Saunders Laboratory",
+	"description": "The Saunders Lab at the Vollum Institute, OHSU, maps the molecular, cellular and synaptic organization of the brain with viral genomic technologies.",
+	"email": "saundear@ohsu.edu",
+	"phone": "",
+	"address": [
+		"Vollum Institute",
+		"Oregon Health & Science University",
+		"3232 SW Research Dr",
+		"Portland, OR 97239"
+	],
+	"mapUrl": "https://www.google.com/maps/search/?api=1&query=Vollum+Institute+3232+SW+Research+Dr+Portland+OR+97239",
+	"links": [
+		{ "label": "GitHub", "url": "https://github.com/ArpiarSaundersLab", "icon": "github" },
+		{ "label": "Addgene", "url": "https://www.addgene.org/Arpiar_Saunders/", "icon": "addgene" },
+		{ "label": "X (Twitter)", "url": "https://x.com/your_arpy", "icon": "x" }
+	]
+}
