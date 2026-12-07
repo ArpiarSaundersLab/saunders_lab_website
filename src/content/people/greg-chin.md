@@ -1,7 +1,6 @@
 ---
 name: Greg Chin
 role: Graduate Student
-title: MD/PhD Student
 education: B.A. Molecular & Cellular Biology, UC Berkeley
 photo: ../../assets/images/people/greg-chin.jpg
 alumni: false

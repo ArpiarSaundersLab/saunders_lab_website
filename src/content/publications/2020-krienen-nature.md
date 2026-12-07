@@ -6,5 +6,4 @@ year: 2020
 citation: "586:262–269"
 doi: 10.1038/s41586-020-2781-z
 pubmed: "32999462"
-featured: false
 ---

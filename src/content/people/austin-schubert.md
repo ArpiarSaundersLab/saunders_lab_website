@@ -1,7 +1,7 @@
 ---
 name: Austin Schubert
 role: Graduate Student
-education: B.S. Biology, University of Louisiana at Lafayette
+education: B.S. Biology, Univ. of Louisiana (Lafayette)
 photo: ../../assets/images/people/austin-schubert.jpg
 alumni: false
 order: 30

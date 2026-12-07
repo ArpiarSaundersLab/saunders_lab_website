@@ -6,5 +6,4 @@ year: 2018
 citation: "50(4):621–629"
 doi: 10.1038/s41588-018-0081-4
 pubmed: "29632380"
-featured: false
 ---

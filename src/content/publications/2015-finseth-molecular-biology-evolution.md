@@ -6,5 +6,4 @@ year: 2015
 citation: "32(10):2694–2706"
 doi: 10.1093/molbev/msv145
 pubmed: "26104011"
-featured: false
 ---
