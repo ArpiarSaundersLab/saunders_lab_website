@@ -14,9 +14,24 @@ const { person, featured = false } = Astro.props;
 const { name, role, title, education, pronouns, photo, email, website, scholar, orcid, github, cv } = person.data;
 const { Content } = await render(person);
 
+const host = (url: string) => {
+	try {
+		return new URL(url).hostname.replace(/^www\./, '');
+	} catch {
+		return '';
+	}
+};
+const websiteLabel = (url: string) => {
+	const h = host(url);
+	if (h.endsWith('ohsu.edu')) return 'OHSU profile';
+	if (h.endsWith('linkedin.com')) return 'LinkedIn';
+	return 'Website';
+};
+const websiteIcon = (url: string) => (host(url).endsWith('linkedin.com') ? 'linkedin' : 'website');
+
 const links = [
 	email && { icon: 'email', label: 'Email', href: `mailto:${email}` },
-	website && { icon: 'website', label: website.includes('ohsu.edu') ? 'OHSU profile' : 'Website', href: website },
+	website && { icon: websiteIcon(website), label: websiteLabel(website), href: website },
 	scholar && { icon: 'scholar', label: 'Google Scholar', href: scholar },
 	orcid && { icon: 'orcid', label: 'ORCID', href: orcid },
 	github && { icon: 'github', label: 'GitHub', href: github },
