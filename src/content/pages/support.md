@@ -10,6 +10,9 @@ current:
   - name: National Institute of Mental Health (NIMH)
     url: https://www.nimh.nih.gov/
     logo: ../../assets/images/funders/nimh.png
+  - name: CURE SYNGAP1
+    url: https://curesyngap1.org/
+    logo: ../../assets/images/funders/CURE SYNGAP1 color logo white bkgd.jpg
   - name: The BRAIN Initiative
     url: https://braininitiative.nih.gov/
     logo: ../../assets/images/funders/brain-initiative.png
@@ -25,7 +28,4 @@ prior:
   - name: Stanley Center for Psychiatric Research
     url: https://www.broadinstitute.org/stanley
     logo: ../../assets/images/funders/stanley-center.png
-  - name: CURE SYNGAP1
-    url: https://curesyngap1.org/
-    logo: ../../assets/images/funders/CURE SYNGAP1 color logo white bkgd.jpg
 ---
