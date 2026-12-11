@@ -65,7 +65,7 @@ import HeaderLink from './HeaderLink.astro';
 		backdrop-filter: blur(12px);
 		-webkit-backdrop-filter: blur(12px);
 		border-bottom: 1px solid var(--color-border);
-		padding: 0 1rem;
+		padding: 0 var(--gutter);
 	}
 	nav {
 		display: flex;
@@ -74,7 +74,7 @@ import HeaderLink from './HeaderLink.astro';
 		gap: 1rem;
 		max-width: var(--max-width);
 		margin: 0 auto;
-		height: 4.5rem;
+		height: 4.75rem;
 	}
 
 	.brand {
@@ -89,7 +89,7 @@ import HeaderLink from './HeaderLink.astro';
 		border-right: 1px solid var(--color-border);
 	}
 	.brand-ohsu img {
-		height: 52px;
+		height: 48px;
 		width: auto;
 	}
 	.brand-name {
@@ -99,14 +99,17 @@ import HeaderLink from './HeaderLink.astro';
 		text-decoration: none;
 	}
 	.brand-title {
-		font-family: var(--font-serif);
-		font-size: 1.3rem;
-		font-weight: 700;
+		font-family: var(--font-display);
+		font-size: calc(1.4rem * var(--display-scale));
+		font-weight: 500;
+		letter-spacing: -0.01em;
 		color: var(--color-text-main);
 	}
 	.brand-sub {
-		font-size: 0.75rem;
-		letter-spacing: 0.06em;
+		margin-top: 0.15rem;
+		font-size: 0.66rem;
+		font-weight: 600;
+		letter-spacing: 0.14em;
 		text-transform: uppercase;
 		color: var(--color-text-muted);
 	}
@@ -114,22 +117,42 @@ import HeaderLink from './HeaderLink.astro';
 	.nav-links {
 		display: flex;
 		align-items: center;
-		gap: 0.1rem;
+		gap: 1.6rem;
 	}
 	.nav-links :global(a) {
-		padding: 0.45rem 0.6rem;
-		font-size: 0.92rem;
-		font-weight: 700;
+		position: relative;
+		padding: 0.4rem 0;
+		font-size: 0.9rem;
+		font-weight: 500;
 		color: var(--color-text-main);
-		border-bottom: 2px solid transparent;
 		text-decoration: none;
+	}
+	.nav-links :global(a::after) {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		height: 1px;
+		background: currentColor;
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform 0.25s var(--ease);
 	}
 	.nav-links :global(a:hover) {
 		color: var(--color-accent);
+		text-decoration: none;
+	}
+	.nav-links :global(a:hover::after) {
+		transform: scaleX(1);
 	}
 	.nav-links :global(a.active) {
 		color: var(--color-accent);
-		border-bottom-color: var(--color-gold);
+	}
+	.nav-links :global(a.active::after) {
+		transform: scaleX(1);
+		height: 2px;
+		background: var(--color-gold-bright);
 	}
 
 	.actions {
@@ -178,7 +201,8 @@ import HeaderLink from './HeaderLink.astro';
 	}
 	.mobile-menu :global(a) {
 		padding: 0.6rem 0.25rem;
-		font-weight: 700;
+		font-family: var(--font-display);
+		font-size: 1.25rem;
 		color: var(--color-text-main);
 		border-bottom: 1px solid var(--color-border);
 		text-decoration: none;
@@ -187,7 +211,7 @@ import HeaderLink from './HeaderLink.astro';
 		color: var(--color-accent);
 	}
 
-	@media (max-width: 960px) {
+	@media (max-width: 1000px) {
 		.nav-links {
 			display: none;
 		}
@@ -195,7 +219,7 @@ import HeaderLink from './HeaderLink.astro';
 			display: flex;
 		}
 	}
-	@media (min-width: 961px) {
+	@media (min-width: 1001px) {
 		.mobile-menu {
 			display: none !important;
 		}
