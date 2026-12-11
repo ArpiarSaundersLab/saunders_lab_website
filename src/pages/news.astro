@@ -1,0 +1,83 @@
+---
+import { render } from 'astro:content';
+import Icon from '../components/Icon.astro';
+import NewsDate from '../components/NewsDate.astro';
+import Layout from '../layouts/Layout.astro';
+import { getNews } from '../lib/content';
+import { site } from '../lib/site';
+
+const posts = await Promise.all(
+	(await getNews()).map(async (post) => ({ post, Content: (await render(post)).Content })),
+);
+---
+
+<Layout title="News" description={`News from the ${site.name} at the Vollum Institute, OHSU.`}>
+	<header class="page-header">
+		<h1>News</h1>
+	</header>
+
+	{
+		posts.length === 0 ? (
+			<p class="muted">No news yet.</p>
+		) : (
+			<ol class="news">
+				{posts.map(({ post, Content }) => (
+					<li id={post.id}>
+						<NewsDate date={post.data.date} class="news-date" />
+						<div>
+							<h2>{post.data.title}</h2>
+							{post.body?.trim() && (
+								<div class="prose">
+									<Content />
+								</div>
+							)}
+							{post.data.link && (
+								<a class="link-arrow" href={post.data.link}>
+									Read more <Icon name="arrow" size={16} />
+								</a>
+							)}
+						</div>
+					</li>
+				))}
+			</ol>
+		)
+	}
+</Layout>
+
+<style>
+	.news {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.news li {
+		display: grid;
+		grid-template-columns: 9rem 1fr;
+		gap: 2rem;
+		padding: 2rem 0;
+		border-bottom: 1px solid var(--color-border);
+		scroll-margin-top: 6rem;
+	}
+	.news li:first-child {
+		padding-top: 0;
+	}
+	.news :global(.news-date) {
+		font-size: 0.9rem;
+		color: var(--color-gold);
+		padding-top: 0.35rem;
+		font-variant-numeric: lining-nums;
+	}
+	.news h2 {
+		font-size: calc(1.45rem * var(--display-scale));
+		margin: 0 0 0.6rem;
+	}
+	.news .prose :global(p) {
+		margin: 0 0 0.75rem;
+	}
+	@media (max-width: 700px) {
+		.news li {
+			grid-template-columns: 1fr;
+			gap: 0.4rem;
+		}
+	}
+</style>

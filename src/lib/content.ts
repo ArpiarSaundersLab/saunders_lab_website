@@ -32,6 +32,16 @@ export async function getPublications() {
 	return pubs.sort((a, b) => b.data.year - a.data.year || a.data.title.localeCompare(b.data.title));
 }
 
+export async function getNews() {
+	const posts = await getCollection('news');
+	return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+}
+
+export async function getCollaborations() {
+	const items = await getCollection('collaborations');
+	return items.sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name));
+}
+
 /* ---------- Publication helpers ---------- */
 
 const escapeHtml = (s: string) =>

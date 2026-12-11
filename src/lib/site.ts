@@ -32,6 +32,8 @@ export const NAV = [
 	{ label: 'Research', href: '/research/' },
 	{ label: 'Team', href: '/team/' },
 	{ label: 'Publications', href: '/publications/' },
+	{ label: 'News', href: '/news/' },
+	{ label: 'Collaborations', href: '/collaborations/' },
 	{ label: 'Resources', href: '/resources/' },
 	{ label: 'Support', href: '/support/' },
 	{ label: 'Contact', href: '/contact/' },
