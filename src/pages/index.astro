@@ -2,17 +2,21 @@
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Icon from '../components/Icon.astro';
+import NewsDate from '../components/NewsDate.astro';
 import PublicationItem from '../components/PublicationItem.astro';
 import Layout from '../layouts/Layout.astro';
-import { getPage, getPeople, getPublications } from '../lib/content';
+import { getNews, getPage, getPeople, getPublications } from '../lib/content';
 
 const home = await getPage('home');
 const research = await getPage('research');
 const support = await getPage('support');
 
 const { all: people } = await getPeople();
-const recentPubs = (await getPublications()).slice(0, 4);
-const resources = (await getCollection('resources')).sort((a, b) => a.data.order - b.data.order);
+const news = (await getNews()).slice(0, 3);
+const recentPubs = (await getPublications()).slice(0, news.length > 0 ? 3 : 4);
+const resources = (await getCollection('resources'))
+	.filter((r) => r.data.homepage)
+	.sort((a, b) => a.data.order - b.data.order);
 const funders = support.data.current.filter((f) => f.logo);
 ---
 
@@ -66,43 +70,65 @@ const funders = support.data.current.filter((f) => f.logo);
 		)
 	}
 
-	<section>
-		<div class="section-heading">
-			<h2>Recent publications</h2>
-			<a class="link-arrow" href="/publications/">All publications <Icon name="arrow" size={16} /></a>
-		</div>
-		<ol class="recent-pubs">
-			{
-				recentPubs.map((pub) => (
-					<li>
-						<span class="recent-year">{pub.data.year}</span>
-						<PublicationItem pub={pub} people={people} compact hideYear />
-					</li>
-				))
-			}
-		</ol>
-	</section>
+	<div class:list={['updates', { 'has-news': news.length > 0 }]}>
+		<section>
+			<div class="section-heading">
+				<h2>Recent publications</h2>
+				<a class="link-arrow" href="/publications/">All publications <Icon name="arrow" size={16} /></a>
+			</div>
+			<ol class="recent-pubs">
+				{
+					recentPubs.map((pub) => (
+						<li>
+							<span class="recent-year">{pub.data.year}</span>
+							<PublicationItem pub={pub} people={people} compact hideYear />
+						</li>
+					))
+				}
+			</ol>
+		</section>
 
-	<section>
-		<div class="section-heading">
-			<h2>Data &amp; resources</h2>
-			<a class="link-arrow" href="/resources/">All resources <Icon name="arrow" size={16} /></a>
-		</div>
-		<ul class="resource-list">
-			{
-				resources.map((r) => (
-					<li>
-						<a class="resource" href={r.data.url}>
+		{
+			news.length > 0 && (
+				<section class="news">
+					<div class="section-heading">
+						<h2>News</h2>
+						<a class="link-arrow" href="/news/">All news <Icon name="arrow" size={16} /></a>
+					</div>
+					<ul>
+						{news.map((post) => (
+							<li>
+								<NewsDate date={post.data.date} class="news-date" />
+								<a href={`/news/#${post.id}`}>{post.data.title}</a>
+							</li>
+						))}
+					</ul>
+				</section>
+			)
+		}
+	</div>
+
+	{
+		resources.length > 0 && (
+			<section>
+				<div class="section-heading">
+					<h2>Data &amp; resources</h2>
+					<a class="link-arrow" href="/resources/">
+						All resources <Icon name="arrow" size={16} />
+					</a>
+				</div>
+				<div class="resource-strip">
+					{resources.map((r) => (
+						<a class="card resource" href={r.data.url}>
 							<span class="eyebrow">{r.data.category}</span>
 							<strong>{r.data.name}</strong>
 							<span class="muted">{r.data.summary}</span>
-							<Icon name="arrow" size={18} />
 						</a>
-					</li>
-				))
-			}
-		</ul>
-	</section>
+					))}
+				</div>
+			</section>
+		)
+	}
 
 	{
 		funders.length > 0 && (
@@ -304,53 +330,74 @@ const funders = support.data.current.filter((f) => f.logo);
 		max-width: 52rem;
 	}
 
-	/* ---------- Resources: an index of rows ---------- */
-	.resource-list {
+	/* ---------- News: shares the row with recent publications ---------- */
+	.updates.has-news {
+		display: grid;
+		grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+		gap: 4rem;
+	}
+	.news ul {
 		list-style: none;
 		margin: 0;
 		padding: 0;
+	}
+	.news li {
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+		padding: 1.25rem 0;
 		border-bottom: 1px solid var(--color-border);
 	}
-	.resource-list li + li {
-		border-top: 1px solid var(--color-border);
+	.news li:first-child {
+		padding-top: 0.25rem;
+	}
+	.news li:last-child {
+		border-bottom: 0;
+	}
+	.news :global(.news-date) {
+		font-size: 0.8rem;
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--color-gold);
+	}
+	.news li a {
+		font-family: var(--font-display);
+		font-size: calc(1.15rem * var(--display-scale));
+		line-height: 1.3;
+		color: var(--color-text-main);
+	}
+	.news li a:hover {
+		color: var(--color-accent);
+	}
+
+	/* ---------- Resources: a strip of small cards ---------- */
+	.resource-strip {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+		gap: 1rem;
 	}
 	.resource {
-		display: grid;
-		grid-template-columns: 9rem minmax(0, 18rem) 1fr auto;
-		align-items: baseline;
-		gap: 0.25rem 2rem;
-		padding: 1.15rem 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.3rem;
+		padding: 1.1rem;
 		color: var(--color-text-main);
-		text-decoration: none;
+		font-size: 0.9rem;
+		transition: border-color 0.2s var(--ease);
 	}
 	.resource:hover {
 		text-decoration: none;
-		color: var(--color-accent);
+		border-color: var(--color-accent);
 	}
 	.resource .eyebrow {
 		margin: 0;
+		font-size: 0.7rem;
 		color: var(--color-gold);
 	}
 	.resource strong {
-		font-family: var(--font-display);
-		font-size: calc(1.2rem * var(--display-scale));
-		font-weight: 450;
+		font-size: 1rem;
 		line-height: 1.3;
-	}
-	.resource .muted {
-		font-size: 0.9rem;
-		line-height: 1.5;
-	}
-	.resource :global(svg) {
-		align-self: center;
-		color: var(--color-text-faint);
-		transition:
-			transform 0.2s var(--ease),
-			color 0.2s var(--ease);
-	}
-	.resource:hover :global(svg) {
-		transform: translateX(4px);
-		color: var(--color-accent);
 	}
 
 	/* ---------- Funders: a ruled logo wall ---------- */
@@ -410,17 +457,9 @@ const funders = support.data.current.filter((f) => f.logo);
 			grid-template-columns: 1fr;
 			gap: 0.4rem;
 		}
-		.resource {
-			grid-template-columns: 1fr auto;
-		}
-		.resource .eyebrow,
-		.resource strong,
-		.resource .muted {
-			grid-column: 1;
-		}
-		.resource :global(svg) {
-			grid-column: 2;
-			grid-row: 1 / span 3;
+		.updates.has-news {
+			grid-template-columns: 1fr;
+			gap: 0;
 		}
 	}
 </style>

@@ -1,0 +1,83 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Icon from '../components/Icon.astro';
+import Layout from '../layouts/Layout.astro';
+import { getCollaborations } from '../lib/content';
+import { site } from '../lib/site';
+
+const items = await Promise.all(
+	(await getCollaborations()).map(async (c) => ({ c, Content: (await render(c)).Content })),
+);
+---
+
+<Layout title="Collaborations" description={`Collaborators of the ${site.name} at the Vollum Institute, OHSU.`}>
+	<header class="page-header">
+		<h1>Collaborations</h1>
+	</header>
+
+	<div class="grid">
+		{
+			items.map(({ c, Content }) => (
+				<article class="card collab" id={c.id}>
+					{c.data.logo && (
+						<div class="collab-logo">
+							<Image src={c.data.logo} alt={c.data.name} height={120} />
+						</div>
+					)}
+					<h2>{c.data.name}</h2>
+					{c.data.institution && <p class="eyebrow">{c.data.institution}</p>}
+					{c.body?.trim() && (
+						<div class="prose">
+							<Content />
+						</div>
+					)}
+					{c.data.url && (
+						<a class="link-arrow" href={c.data.url}>
+							Website <Icon name="arrow" size={16} />
+						</a>
+					)}
+				</article>
+			))
+		}
+	</div>
+</Layout>
+
+<style>
+	.collab {
+		display: flex;
+		flex-direction: column;
+		gap: 0.6rem;
+	}
+	.collab h2 {
+		font-size: calc(1.35rem * var(--display-scale));
+		margin: 0;
+	}
+	.collab .eyebrow {
+		margin: 0;
+		color: var(--color-gold);
+	}
+	.collab .prose :global(p) {
+		margin: 0;
+		font-size: 0.95rem;
+	}
+	.collab .link-arrow {
+		margin-top: auto;
+		padding-top: 0.5rem;
+	}
+	.collab-logo {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 110px;
+		padding: 1rem;
+		margin-bottom: 0.5rem;
+		background: var(--color-logo-tile);
+		border-radius: var(--radius);
+	}
+	.collab-logo :global(img) {
+		max-height: 80px;
+		width: auto;
+		object-fit: contain;
+	}
+</style>
