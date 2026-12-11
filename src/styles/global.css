@@ -65,7 +65,7 @@ body {
 	display: flex;
 	flex-direction: column;
 	font-family: var(--font-sans);
-	font-size: 17px;
+	font-size: var(--text-size, 17px);
 	line-height: 1.65;
 	font-weight: 400;
 	background-color: var(--color-bg);
@@ -441,7 +441,7 @@ a.pub-title:hover {
 
 @media (max-width: 720px) {
 	body {
-		font-size: 16.5px;
+		font-size: calc(var(--text-size, 17px) - 0.5px);
 	}
 	main {
 		padding-top: 2.25rem;

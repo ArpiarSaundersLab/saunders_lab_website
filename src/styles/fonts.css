@@ -1,12 +1,14 @@
 /* Typefaces (self-hosted via Fontsource). Swap the pairing here. */
-@import '@fontsource-variable/newsreader/opsz.css';
-@import '@fontsource-variable/newsreader/opsz-italic.css';
-@import '@fontsource-variable/public-sans/wght.css';
-@import '@fontsource-variable/public-sans/wght-italic.css';
+@import '@fontsource-variable/source-serif-4/opsz.css';
+@import '@fontsource-variable/source-serif-4/opsz-italic.css';
+@import '@fontsource-variable/source-sans-3/wght.css';
+@import '@fontsource-variable/source-sans-3/wght-italic.css';
 
 :root {
-	--font-display: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
-	--font-sans: 'Public Sans Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-	/* Newsreader reads small at the same size, so headings get a nudge */
-	--display-scale: 1.06;
+	--font-display: 'Source Serif 4 Variable', 'Iowan Old Style', Georgia, serif;
+	--font-sans: 'Source Sans 3 Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+	/* Source Serif already sets large, so headings need no nudge */
+	--display-scale: 1;
+	/* Source Sans has a small x-height, so body text sets a step larger */
+	--text-size: 18px;
 }
