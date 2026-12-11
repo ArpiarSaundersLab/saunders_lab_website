@@ -1,7 +1,7 @@
 ---
 name: DropViz
 summary: Online analysis portal for Saunders, Macosko et al. 2018, Cell — single-cell RNA profiles of 690,000 cells from nine regions of the adult mouse brain.
-url: http://www.dropviz.org/
+url: http://dropviz.org/
 category: Data portal
 reference: Saunders, Macosko et al. 2018, Cell
 credit: Developed in the McCarroll Lab
