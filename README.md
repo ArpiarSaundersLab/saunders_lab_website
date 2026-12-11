@@ -8,8 +8,9 @@ The site is built with [Astro](https://astro.build) and hosted on [Netlify](http
 
 ## Editing the site (no coding required)
 
-1. Go to **[app.pagescms.org](https://app.pagescms.org)** and sign in with your GitHub account.
-   (You need to be a member of the `ArpiarSaundersLab` GitHub organization with write access — ask the site maintainer.)
+1. Go to **[app.pagescms.org](https://app.pagescms.org)** and sign in.
+   - **Invited by email:** sign in with the email address the invitation was sent to. No GitHub account needed. Ask the site maintainer for an invite.
+   - **GitHub organization members:** sign in with your GitHub account (requires write access to the repository).
 2. Open the **saunders_lab_website** repository.
 3. Pick what you want to edit from the sidebar, make your changes and click **Save**.
 
@@ -19,9 +20,12 @@ Saving creates a commit on `main`. Netlify rebuilds the site automatically and t
 
 | Task | Where | Notes |
 | --- | --- | --- |
-| Add a publication | **Publications → Add entry** | Paste the DOI without `https://doi.org/`. Authors as `Pavan K, Saunders A`. Lab members are bolded automatically. The four most recent papers appear on the home page. |
+| Add a publication | **Publications → Add entry** | Paste the DOI without `https://doi.org/`. Authors as `Pavan K, Saunders A`. Lab members are bolded automatically. The most recent papers appear on the home page (three when there is news, otherwise four). |
+| Post news | **News → Add entry** | A title, date and optional link or short text. The three most recent items appear on the home page. |
+| Add a collaboration | **Collaborations → Add entry** | Listed on the Collaborations page. Logo is optional. |
+| Add a data resource | **Data & Resources → Add entry** | Tick **Show on home page** to also list it on the home page. Every resource appears on the Resources page. |
 | Add a lab member | **People → Add entry** | Upload a headshot (square-ish, ≥ 600 px) into the `people` folder. Write the bio in the *Bio* field. |
-| Someone leaves the lab | **People → (person)** | Tick **Alumni**, fill in *Years in lab* and *Current position*. Don't delete them. |
+| Someone leaves the lab | **People → (person)** | Tick **Alumni**. *Years in lab* and *Current position* are optional. Don't delete them. |
 | Update open positions | **Page: Team / Open positions** | |
 | Change research text or figures | **Page: Research** | Motivating questions also appear as cards on the home page. |
 | Add or remove a funder | **Page: Support** | Upload logos into the `funders` folder. |
@@ -58,6 +62,8 @@ src/
     people/                 One Markdown file per person (bio in the body)
     publications/           One file per paper
     resources/              Data portals, software, reagents
+    news/                   One file per news item
+    collaborations/         One file per collaboration
     pages/                  Editable text for home, research, team, support, contact
   data/site.json            Site-wide settings (name, contact, footer links)
   lib/                      Data helpers (site settings, sorting, author highlighting)

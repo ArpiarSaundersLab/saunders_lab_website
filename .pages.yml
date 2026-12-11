@@ -98,8 +98,48 @@ content:
       - { name: credit, label: Credit, type: string, description: 'e.g. "Developed in the McCarroll Lab"' }
       - { name: image, label: Image, type: image }
       - { name: imageAlt, label: Image description, type: string }
+      - { name: homepage, label: Show on home page, type: boolean, default: false, description: 'Tick to list this resource on the home page. Every resource is always listed on the Resources page.' }
       - { name: order, label: Sort order, type: number, default: 100 }
       - { name: body, label: Long description, type: rich-text, description: 'Optional. Entries with a description or image get a large feature block.' }
+
+  # ------------------------------------------------------------------ News
+  - name: news
+    label: News
+    description: Short lab updates. The three most recent appear on the home page.
+    type: collection
+    path: src/content/news
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: link, label: Link, type: string, description: 'Optional, e.g. the paper or a press release.' }
+      - { name: body, label: Text, type: rich-text, description: Optional. A sentence or two. }
+
+  # -------------------------------------------------------- Collaborations
+  - name: collaborations
+    label: Collaborations
+    description: Labs and groups we work with, listed on the Collaborations page.
+    type: collection
+    path: src/content/collaborations
+    filename: "{primary}.md"
+    view:
+      fields: [name, institution]
+      primary: name
+      sort: [order, name]
+    fields:
+      - { name: name, label: Name, type: string, required: true, description: 'e.g. "McCarroll Lab"' }
+      - { name: institution, label: Institution, type: string }
+      - { name: url, label: Website, type: string }
+      - { name: logo, label: Logo or image, type: image }
+      - { name: order, label: Sort order, type: number, default: 100, description: Lower numbers are listed first. }
+      - { name: body, label: Description, type: rich-text, description: What the collaboration is about. }
 
   # ----------------------------------------------------------------- Pages
   - name: home

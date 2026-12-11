@@ -109,6 +109,31 @@ const resources = defineCollection({
 			credit: text(),
 			image: optionalImage(image),
 			imageAlt: text(),
+			/** Show this resource in the "Data & resources" strip on the home page. */
+			homepage: z.boolean().default(false),
+			order: z.coerce.number().default(100),
+		}),
+});
+
+const news = defineCollection({
+	loader: glob({ base: './src/content/news', pattern: '*.md' }),
+	schema: z.object({
+		title: z.string(),
+		date: z.coerce.date(),
+		/** Optional link, e.g. to a paper or press release. */
+		link: text(),
+	}),
+});
+
+const collaborations = defineCollection({
+	loader: glob({ base: './src/content/collaborations', pattern: '*.md' }),
+	schema: ({ image }) =>
+		z.object({
+			/** Collaborator or lab name, e.g. "McCarroll Lab". */
+			name: z.string(),
+			institution: text(),
+			url: text(),
+			logo: optionalImage(image),
 			order: z.coerce.number().default(100),
 		}),
 });
@@ -188,4 +213,15 @@ const contact = defineCollection({
 	}),
 });
 
-export const collections = { people, publications, resources, home, research, team, support, contact };
+export const collections = {
+	people,
+	publications,
+	resources,
+	news,
+	collaborations,
+	home,
+	research,
+	team,
+	support,
+	contact,
+};

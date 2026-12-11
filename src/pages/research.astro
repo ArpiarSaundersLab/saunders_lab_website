@@ -36,7 +36,7 @@ const { Content } = await render(research);
 				</div>
 				<div class="approaches">
 					{approaches.map((a, i) => (
-						<div class="card approach">
+						<div class="approach">
 							<span class="step">{String(i + 1).padStart(2, '0')}</span>
 							<h3>{a.label}</h3>
 							<p>{a.text}</p>
@@ -82,50 +82,52 @@ const { Content } = await render(research);
 		list-style: none;
 		margin: 0;
 		padding: 0;
-		display: grid;
-		gap: 0.75rem;
+		border-top: 1px solid var(--color-border);
 	}
 	.questions li {
 		counter-increment: q;
-		display: flex;
-		gap: 1rem;
+		display: grid;
+		grid-template-columns: 4rem 1fr;
 		align-items: baseline;
-		font-family: var(--font-serif);
-		font-size: 1.3rem;
-		line-height: 1.35;
+		padding: 1.1rem 0;
+		border-bottom: 1px solid var(--color-border);
+		font-family: var(--font-display);
+		font-size: calc(clamp(1.35rem, 2.4vw, 1.75rem) * var(--display-scale));
+		line-height: 1.25;
+		letter-spacing: -0.01em;
 	}
 	.questions li::before {
-		content: counter(q);
-		flex: 0 0 auto;
+		content: counter(q, decimal-leading-zero);
 		font-family: var(--font-sans);
-		font-size: 0.9rem;
-		font-weight: 700;
-		color: var(--color-bg);
-		background: var(--color-accent);
-		width: 1.8rem;
-		height: 1.8rem;
-		border-radius: 50%;
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		transform: translateY(-0.15rem);
+		font-size: 0.78rem;
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		color: var(--color-gold);
+		transform: translateY(-0.2em);
 	}
 
 	.approaches {
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
-		gap: 1.25rem;
+		gap: 2.5rem;
+	}
+	.approach {
+		padding-top: 1rem;
+		border-top: 2px solid var(--color-gold-bright);
 	}
 	.approach h3 {
-		margin: 0.25rem 0 0.5rem;
-		font-size: 1.4rem;
+		margin: 0.4rem 0 0.6rem;
+		font-size: calc(1.7rem * var(--display-scale));
 	}
 	.approach p {
 		margin: 0;
+		font-size: 0.95rem;
 		color: var(--color-text-muted);
 	}
 	.step {
-		font-weight: 700;
+		font-size: 0.78rem;
+		font-weight: 600;
+		letter-spacing: 0.06em;
 		color: var(--color-gold);
 	}
 
@@ -152,8 +154,11 @@ const { Content } = await render(research);
 	.feature li {
 		color: var(--color-text-muted);
 	}
+	.feature {
+		margin-top: 1rem;
+	}
 	figure {
-		margin: 3.5rem 0 0;
+		margin: 5rem 0 0;
 	}
 	figure img {
 		display: block;

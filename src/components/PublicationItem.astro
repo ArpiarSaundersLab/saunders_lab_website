@@ -6,9 +6,11 @@ interface Props {
 	pub: Publication;
 	people: Person[];
 	compact?: boolean;
+	/** Hide the year when the surrounding layout already shows it */
+	hideYear?: boolean;
 }
 
-const { pub, people, compact = false } = Astro.props;
+const { pub, people, compact = false, hideYear = false } = Astro.props;
 const { title, authors, journal, year, citation } = pub.data;
 const links = publicationLinks(pub);
 const primary = links[0]?.href;
@@ -18,7 +20,7 @@ const primary = links[0]?.href;
 	{primary ? <a class="pub-title" href={primary}>{title}</a> : <span class="pub-title">{title}</span>}
 	<p class="pub-authors" set:html={highlightAuthors(authors, people)} />
 	<p class="pub-venue">
-		<em>{journal}</em>{!compact && citation && <span class="muted"> {citation}</span>}<span class="muted">, {year}</span>
+		<em>{journal}</em>{!compact && citation && <span class="muted"> {citation}</span>}{!hideYear && <span class="muted">, {year}</span>}
 		{isPreprintOnly(pub) && <span class="chip">Preprint</span>}
 	</p>
 	{
