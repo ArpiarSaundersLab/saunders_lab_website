@@ -5,8 +5,8 @@
 @import '@fontsource-variable/source-sans-3/wght-italic.css';
 
 :root {
-	--font-display: 'Source Serif 4 Variable', 'Iowan Old Style', Georgia, serif;
-	--font-sans: 'Source Sans 3 Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+	--font-display: 'Comic Sans MS', 'Comic Neue', 'Iowan Old Style', Georgia, serif;
+	--font-sans: 'Comic Sans MS', 'Comic Neue', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
 	/* Source Serif already sets large, so headings need no nudge */
 	--display-scale: 1;
 	/* Source Sans has a small x-height, so body text sets a step larger */
