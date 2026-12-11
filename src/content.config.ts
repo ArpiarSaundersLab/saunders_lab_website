@@ -20,6 +20,23 @@ const text = () =>
 		(v) => (typeof v === 'number' ? String(v) : blankToUndefined(v)),
 		z.string().trim().optional(),
 	);
+/**
+ * Adds "https://" when an editor types a web address without it
+ * (e.g. "www.linkedin.com/in/someone"), so the link doesn't point at a page on this site.
+ */
+export const normalizeUrl = (v: string) => {
+	const s = v.trim();
+	if (s.startsWith('//')) return `https:${s}`;
+	if (/^(https?:|mailto:|tel:|\/|#)/i.test(s)) return s;
+	return `https://${s}`;
+};
+// An optional web address.
+const link = () =>
+	z.preprocess(
+		(v) => (typeof v === 'string' && v.trim() ? normalizeUrl(v) : blankToUndefined(v)),
+		z.string().optional(),
+	);
+
 const optionalImage = (image: SchemaContext['image']) => z.preprocess(blankToUndefined, image().optional());
 const list = <T extends z.ZodTypeAny>(item: T) =>
 	z.preprocess((v) => (v == null ? [] : v), z.array(item));
@@ -59,11 +76,11 @@ const people = defineCollection({
 			 */
 			citationName: text(),
 			email: text(),
-			website: text(),
-			scholar: text(),
-			orcid: text(),
-			github: text(),
-			cv: text(),
+			website: link(),
+			scholar: link(),
+			orcid: link(),
+			github: link(),
+			cv: link(),
 		}),
 });
 
@@ -83,11 +100,11 @@ const publications = defineCollection({
 			citation: text(),
 			doi: text(),
 			/** Link to the article on the journal's site (used if there is no DOI). */
-			url: text(),
+			url: link(),
 			pubmed: text(),
 			/** bioRxiv / medRxiv link. If this is the only link, the paper is shown as a preprint. */
-			preprint: text(),
-			code: text(),
+			preprint: link(),
+			code: link(),
 			image: optionalImage(image),
 		}),
 });
@@ -101,7 +118,7 @@ const resources = defineCollection({
 			name: z.string(),
 			/** One-line description shown on cards. */
 			summary: z.string(),
-			url: z.string(),
+			url: z.string().trim().transform(normalizeUrl),
 			category: z.enum(RESOURCE_CATEGORIES),
 			/** Associated paper, e.g. "Saunders, Macosko et al. 2018, Cell". */
 			reference: text(),
@@ -121,7 +138,7 @@ const news = defineCollection({
 		title: z.string(),
 		date: z.coerce.date(),
 		/** Optional link, e.g. to a paper or press release. */
-		link: text(),
+		link: link(),
 	}),
 });
 
@@ -132,7 +149,7 @@ const collaborations = defineCollection({
 			/** Collaborator or lab name, e.g. "McCarroll Lab". */
 			name: z.string(),
 			institution: text(),
-			url: text(),
+			url: link(),
 			logo: optionalImage(image),
 			order: z.coerce.number().default(100),
 		}),
@@ -191,7 +208,7 @@ const team = defineCollection({
 const funder = (image: SchemaContext['image']) =>
 	z.object({
 		name: z.string(),
-		url: text(),
+		url: link(),
 		logo: optionalImage(image),
 	});
 
