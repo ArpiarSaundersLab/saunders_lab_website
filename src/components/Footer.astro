@@ -13,6 +13,7 @@ const year = new Date().getFullYear();
 			<Image src={vollumLogo} alt="OHSU Vollum Institute" width={300} />
 		</a>
 		<address>
+			<span class="footer-name">{site.name}</span>
 			<span>{site.address.join(', ')}</span>
 			<a href={`mailto:${site.email}`}>{site.email}</a>
 		</address>
@@ -34,15 +35,15 @@ const year = new Date().getFullYear();
 <style>
 	.site-footer {
 		background: var(--color-bg-offset);
-		border-top: 3px solid var(--color-gold);
-		padding: 1.5rem 1rem 1rem;
-		font-size: 0.88rem;
+		border-top: 1px solid var(--color-border);
+		padding: 2.5rem var(--gutter) 1.5rem;
+		font-size: 0.86rem;
 		color: var(--color-text-muted);
 	}
 	.footer-row {
 		display: flex;
 		align-items: center;
-		gap: 1.5rem 2rem;
+		gap: 1.5rem 2.5rem;
 		flex-wrap: wrap;
 		max-width: var(--max-width);
 		margin: 0 auto;
@@ -50,8 +51,8 @@ const year = new Date().getFullYear();
 	.vollum {
 		flex-shrink: 0;
 		background: var(--color-logo-tile);
-		border-radius: 6px;
-		padding: 0.35rem 0.6rem;
+		border-radius: var(--radius);
+		padding: 0.4rem 0.65rem;
 	}
 	.vollum img {
 		display: block;
@@ -63,11 +64,17 @@ const year = new Date().getFullYear();
 		display: flex;
 		flex-direction: column;
 		font-style: normal;
-		line-height: 1.5;
+		line-height: 1.55;
+	}
+	.footer-name {
+		font-family: var(--font-display);
+		font-size: calc(1.25rem * var(--display-scale));
+		color: var(--color-text-main);
+		margin-bottom: 0.15rem;
 	}
 	.icons {
 		display: flex;
-		gap: 0.9rem;
+		gap: 1.1rem;
 	}
 	.icons a {
 		color: var(--color-text-muted);
@@ -77,10 +84,11 @@ const year = new Date().getFullYear();
 	}
 	.copyright {
 		max-width: var(--max-width);
-		margin: 1rem auto 0;
-		padding-top: 0.75rem;
+		margin: 2rem auto 0;
+		padding-top: 1rem;
 		border-top: 1px solid var(--color-border);
-		font-size: 0.8rem;
+		font-size: 0.78rem;
+		letter-spacing: 0.01em;
 	}
 	.copyright a {
 		color: var(--color-text-muted);

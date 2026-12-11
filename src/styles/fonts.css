@@ -1,0 +1,12 @@
+/* Typefaces (self-hosted via Fontsource). Swap the pairing here. */
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource-variable/newsreader/opsz-italic.css';
+@import '@fontsource-variable/public-sans/wght.css';
+@import '@fontsource-variable/public-sans/wght-italic.css';
+
+:root {
+	--font-display: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
+	--font-sans: 'Public Sans Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+	/* Newsreader reads small at the same size, so headings get a nudge */
+	--display-scale: 1.06;
+}
