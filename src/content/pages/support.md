@@ -25,4 +25,7 @@ prior:
   - name: Stanley Center for Psychiatric Research
     url: https://www.broadinstitute.org/stanley
     logo: ../../assets/images/funders/stanley-center.png
+  - name: CURE SYNGAP1
+    url: https://curesyngap1.org/
+    logo: ../../assets/images/funders/CURE SYNGAP1 color logo white bkgd.jpg
 ---
